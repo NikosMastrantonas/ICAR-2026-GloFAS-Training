@@ -167,3 +167,12 @@ cython_debug/
 .ipynb_checkpoints/
 
 _build/
+
+# Ignore the data_dir directory, which is used to store data files during notebook runtime
+data_dir/
+
+# Local QA tools clone (see Makefile / make qa-install)
+.qa-tools/
+# GloFAS tutorials: data downloaded or produced when running the notebooks
+downloads/
+exports/
