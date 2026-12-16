@@ -4,7 +4,7 @@
 # Quick start:
 #   make qa-install        # install QA tools into the current Python environment
 #   make qa                # run all static checks
-#   make qa NOTEBOOKS=template-notebook.ipynb  # limit to one notebook
+#   make qa NOTEBOOKS=glofas-data-access.ipynb  # limit to one notebook
 #
 # Checks NOT available locally (CI only):
 #   links        — requires the lychee Rust binary
@@ -48,11 +48,11 @@ help: ## Show this help message
 
 .PHONY: conda-env-update
 conda-env-update:
-	conda install "jupyter-book>=2,<3" && conda env update -f environment.yml
+	conda install -y -c conda-forge "jupyter-book>=2,<3" && conda env update --prefix "$$CONDA_PREFIX" -f environment.yml
 
 .PHONY: uv-env-update
 uv-env-update:
-	uv pip install -q "jupyter-book>=2,<3" && uv pip install -q pip &&  uv pip install -q -r requirements.txt
+	uv pip install -q "jupyter-book>=2,<3" && uv pip install -q pip && uv pip install -q -r requirements.txt
 
 # ---------------------------------------------------------------------------
 # Template sync (for repositories created from this template)

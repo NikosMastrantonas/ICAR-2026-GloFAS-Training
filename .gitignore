@@ -173,6 +173,5 @@ data_dir/
 
 # Local QA tools clone (see Makefile / make qa-install)
 .qa-tools/
-# GloFAS tutorials: data downloaded or produced when running the notebooks
-downloads/
+# myst PDF export (exports in myst.yml)
 exports/

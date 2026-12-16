@@ -15,9 +15,9 @@ They are published as a Jupyter Book: https://ecmwf-training.github.io/glofas-tu
 | [Accessing GloFAS data](glofas-data-access.ipynb) | Register on the EWDS and download GloFAS data via the web interface, the CDS API and earthkit |
 | [Evaluating GloFAS against observations](glofas-evaluation-observations.ipynb) | Map a river gauge onto the GloFAS network, compare simulated and observed discharge, compute performance metrics and flood thresholds |
 | [Historical discharge and climatology](glofas-historical-climatology.ipynb) | Build monthly climatologies, percentiles and anomalies from the GloFAS historical simulation |
-| [Medium-range forecasts](glofas-medium-range-forecast.ipynb) | Interpret GloFAS medium-range forecasts against daily reference conditions and check the consistency of successive forecasts |
-| [Ensemble forecasts](glofas-ensemble-forecast.ipynb) | Visualise the 51-member ensemble and compute the probability of exceeding the GloFAS flood thresholds |
-| [Seasonal forecasts](glofas-seasonal-forecast.ipynb) | Compute monthly means of the seasonal forecast and the probability of above- and below-normal conditions |
+| [Medium-range forecasts](glofas-medium-range-forecast.ipynb) | Interpret GloFAS medium-range forecasts against the GloFAS flood thresholds and daily reference conditions, and check the consistency of successive forecasts |
+| [Ensemble forecasts](glofas-ensemble-forecast.ipynb) | Visualise the 51-member ensemble, compute the probability of exceeding the GloFAS flood thresholds and map the dominant flood signal as in the GloFAS flood summary |
+| [Seasonal forecasts](glofas-seasonal-forecast.ipynb) | Compute monthly means of the seasonal forecast, the probability of above- and below-normal conditions and the categories of the GloFAS seasonal outlook, and map the forecast soil wetness index |
 
 New to GloFAS? Start with *Accessing GloFAS data* and continue in order.
 
@@ -28,7 +28,7 @@ New to GloFAS? Start with *Accessing GloFAS data* and continue in order.
 - Python 3.10 or later with the packages listed in [`requirements.txt`](requirements.txt).
 
 Some EWDS requests take a long time to be processed. In these cases the notebooks also offer a
-ready-made copy of the data of their example, so you can choose between running the request yourself
+ready-made copy of the example data, so you can choose between running the request yourself
 or continuing straight away. For your own region, location or dates, the data must be downloaded
 from the EWDS.
 
@@ -63,7 +63,8 @@ This repository follows the ECMWF
 [`jupyterbook-submodule-template`](https://github.com/ecmwf-training/jupyterbook-submodule-template).
 External contributions are welcome as pull requests from forked repositories, as described in the
 [codex guidelines](https://github.com/ecmwf/codex/blob/main/Guidelines/External-Contributions.md).
-New notebooks should follow the layout of the template notebook and be added to the table of
+New notebooks should follow the layout of the template notebook of the
+`jupyterbook-submodule-template` repository and be added to the table of
 contents (`toc`) in [`myst.yml`](myst.yml).
 
 ### Build the Jupyter Book locally
@@ -89,8 +90,10 @@ make qa
 ```
 
 runs the same static checks as the **Notebook QA** GitHub action (linting, formatting, notebook
-metadata, licence and changelog). The action also executes the notebooks; for this, a repository
-secret `CDSAPI_KEY` with a valid EWDS API token is required.
+metadata, licence and changelog). The action does not execute the notebooks, because their EWDS
+requests take too long for CI (see `.github/notebook-qa.yml`): run them locally before a release, at
+least with `RUN_REQUESTS = False`. Note that `make qa` fixes and reformats the notebooks in place:
+review the changes with `git diff` afterwards.
 
 ### GitHub actions
 
@@ -98,7 +101,8 @@ secret `CDSAPI_KEY` with a valid EWDS API token is required.
 - **Notebook QA** runs the quality assurance checks on the notebooks changed in a push or pull request.
 
 Core components (`.github/`, `Makefile`, `setup.cfg`) can be synced from the template with
-`make template-update`; review the changes with `git diff HEAD` before committing.
+`make template-update`; review the changes with `git diff HEAD` before committing, and keep
+`disabled_checks: - execute` in `.github/notebook-qa.yml`, which the update overwrites.
 
 ## Licence
 

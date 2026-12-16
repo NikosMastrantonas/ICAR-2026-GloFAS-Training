@@ -9,4 +9,6 @@ netCDF4
 requests
 matplotlib
 scipy
+jupyterlab
+ipykernel
 jupyterlab-myst

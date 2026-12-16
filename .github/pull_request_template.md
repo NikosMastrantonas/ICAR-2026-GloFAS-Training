@@ -12,5 +12,5 @@ Deployed URL: https://
 
 Before submitting, make sure:
 
-- [ ] GitHub Pages [is turned on](content/howto/review-book.md) in the repo settings.
-- [ ] Deployed Jupyter Book URL is included above
+- [ ] GitHub Pages is turned on in the repo settings.
+- [ ] Deployed Jupyter Book URL is included above.

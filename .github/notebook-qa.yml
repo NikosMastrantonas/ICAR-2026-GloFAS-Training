@@ -2,9 +2,10 @@
 # See https://github.com/ecmwf-training/reusable-workflows for the available checks.
 
 # Globally disable specific checks
-# disabled_checks:
-#   - linter
-#   - formatter
+# execute: the EWDS requests of the tutorials take too long for CI; run the notebooks locally
+# (with RUN_REQUESTS = False for a quick check) before a release
+disabled_checks:
+  - execute
 
 # Per-notebook check configuration
 # notebooks:

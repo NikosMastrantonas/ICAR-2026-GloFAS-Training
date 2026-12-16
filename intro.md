@@ -4,8 +4,8 @@
 
 The **Global Flood Awareness System (GloFAS)** is the global component of the flood monitoring and
 forecasting service of the [Copernicus Emergency Management Service (CEMS)](https://emergency.copernicus.eu/).
-GloFAS provides river discharge reanalysis, medium-range and seasonal forecasts for the world's
-large river basins. All of its data are free and openly available from the
+GloFAS provides river discharge historical simulations (reanalysis), medium-range, sub-seasonal and seasonal forecasts for the world's large river basins. Its river
+discharge data are free and openly available from the
 [CEMS Early Warning Data Store (EWDS)](https://ewds.climate.copernicus.eu).
 
 This Jupyter Book contains hands-on tutorials showing how to access, analyse, visualise and
@@ -35,23 +35,35 @@ Build monthly climatologies, percentiles and anomalies from the GloFAS historica
 
 :::{card} Medium-range forecasts
 :link: glofas-medium-range-forecast.ipynb
-Interpret GloFAS medium-range forecasts against daily reference conditions from the historical
-simulation, and check the consistency of successive forecasts.
+Interpret GloFAS medium-range forecasts against the GloFAS flood thresholds and daily reference
+conditions from the historical simulation, and check the consistency of successive forecasts.
 :::
 
 :::{card} Ensemble forecasts
 :link: glofas-ensemble-forecast.ipynb
-Visualise the 51-member GloFAS ensemble and compute the probability of exceeding the GloFAS flood
-thresholds.
+Visualise the 51-member GloFAS ensemble, compute the probability of exceeding the GloFAS flood
+thresholds and map the dominant flood signal as in the GloFAS flood summary.
 :::
 
 :::{card} Seasonal forecasts
 :link: glofas-seasonal-forecast.ipynb
-Compute monthly means of the GloFAS seasonal forecast and the probability of above- and below-normal
-river discharge, and map the forecast soil wetness index.
+Compute monthly means of the GloFAS seasonal forecast, the probability of above- and below-normal
+river discharge and the anomaly and uncertainty categories of the GloFAS seasonal outlook, ranked in 20
+years of seasonal reforecasts as in the operational products, and map the forecast soil wetness index.
 :::
 
 ::::
+
+The tutorials use example locations in Morocco, but every notebook defines its region, location
+and period in a single configuration cell, so you can apply the same workflow to any river
+basin in the world.
+
+:::{note}
+These tutorials were first developed by ECMWF for the hands-on training at the 5th International
+Conference on African Rivers (ICAR 2026) and have since been generalised for all GloFAS users.
+For more information on GloFAS see the [GloFAS website](https://global-flood.emergency.copernicus.eu)
+and the [CEMS-Flood documentation](https://confluence.ecmwf.int/display/CEMS).
+:::
 
 ## Before you start
 
@@ -60,7 +72,7 @@ river discharge, and map the forecast soil wetness index.
 - Install the Python environment (see [Installation](#installation) below), or run the notebooks
   online with Binder (**Launch → Binder** at the top of each tutorial; not supported by ECMWF).
 - Some data requests can take a long time to be processed by the EWDS. In these cases the
-  tutorials also offer a ready-made copy of the data of their example, so that you can continue straight
+  tutorials also offer a ready-made copy of the example data, so that you can continue straight
   away. For your own region, location or dates, the data must be downloaded from the EWDS.
 
 (installation)=
@@ -127,14 +139,3 @@ the first day of a month into the previous month.
 
 For forecasts, the validity time is the forecast base time plus the lead time (`step`): the value
 at lead time 24 hours is the mean discharge over the first 24 hours of the forecast.
-
-The tutorials use example locations in Morocco, but every notebook defines its region, location
-and period in a single configuration cell, so you can apply the same workflow to any river
-basin in the world.
-
-:::{note}
-These tutorials were first developed by ECMWF for the hands-on training at the 5th International
-Conference on African Rivers (ICAR 2026) and have since been generalised for all GloFAS users.
-For more information on GloFAS see the [GloFAS website](https://global-flood.emergency.copernicus.eu)
-and the [CEMS-Flood documentation](https://confluence.ecmwf.int/display/CEMS).
-:::
