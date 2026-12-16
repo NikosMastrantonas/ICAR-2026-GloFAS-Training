@@ -40,7 +40,7 @@
   thresholds (2, 5, 20 years); the ensemble tutorial maps the dominant flood signal as in the GloFAS flood
   summary (probabilities of at least 30, 50, 75%); the seasonal tutorial classifies the forecast with the
   method of the GloFAS seasonal outlook (mean rank of the members: categories 10/25/75/90; spread of the
-  ranks: uncertainty 10/20) and its climatology of 20 years of seasonal reforecasts (2004–2023), now part
+  ranks: uncertainty 10/20) and its climatology of 20 years of seasonal reforecasts (2004–2023, 25 members per year), now part
   of the `cems-glofas-seasonal` dataset (the `cems-glofas-seasonal-reforecast` dataset is deprecated).
 
 ## ICAR 2026 workshop material (2026)
